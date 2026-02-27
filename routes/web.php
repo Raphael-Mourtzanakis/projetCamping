@@ -56,3 +56,5 @@ Route::post('/modifierSejour',
 // suppression
 Route::get('/supprimerSejour/{id}', [SejourController::class, 'removeSejour'])->name('removeSejour');
 
+// Recherche
+Route::get('/rechercherSejour', [SejourController::class, 'searchSejour'])->name('searchSejour');

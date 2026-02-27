@@ -105,4 +105,16 @@ class SejourController extends Controller
         }
     }
 
+    public function searchSejour()
+    {
+        try {
+            $service = new ClientService();
+            $clients = $service->getListeClients();
+
+            return view('sejour.rechercherSejour', compact('clients'));
+        } catch (Exception $exception) {
+            return view('error', compact('exception'));
+        }
+    }
+
 }
