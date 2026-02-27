@@ -105,13 +105,23 @@ class SejourController extends Controller
         }
     }
 
-    public function searchSejour()
+    public function searchSejours()
     {
         try {
-            $service = new ClientService();
-            $clients = $service->getListeClients();
+            return view('sejour.rechercherSejour');
+        } catch (Exception $exception) {
+            return view('error', compact('exception'));
+        }
+    }
 
-            return view('sejour.rechercherSejour', compact('clients'));
+    public function searchResultSejours(Request $request)
+    {
+        try {
+            $search = $request->input('recherche');
+            $service = new SejourService();
+            $sejours = $service->searchSejoursParClient($search);
+
+            return view('sejour.listerSejours', compact('sejours'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));
         }

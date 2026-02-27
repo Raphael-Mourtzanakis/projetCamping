@@ -28,7 +28,7 @@
                                 <span class="caret"></span></a>
                             <ul class="dropdown-menu">
                                 <li> <a class="dropdown-item"  href="{{ url('/listerSejours') }}">Lister Séjours</a></li>
-                                <li> <a class="dropdown-item"  href="{{ url('/rechercherSejours') }}">Rechercher</a></li>
+                                <li> <a class="dropdown-item"  href="{{ route('searchSejours') }}">Rechercher</a></li>
                                 <li> <a class="dropdown-item" href="{{ url('/ajouterSejour') }}">Ajouter</a> </li>
                             </ul>
                         </li>

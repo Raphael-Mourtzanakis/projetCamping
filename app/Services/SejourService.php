@@ -32,6 +32,21 @@ class SejourService
         }
     }
 
+    public function searchSejoursParClient($search)
+    {
+        try {
+            $sejours = Sejour::query()
+                ->select('NumSej', 'NomCli', 'NumEmpl', 'DatedebSej', 'DateFinSej', 'NbPersonnes')
+                ->join('client', 'sejour.NumCli', '=', 'Client.NumCli')
+                ->where('Client.NomCli', 'LIKE', '%'.$search.'%')
+                ->get();
+            return $sejours;
+        } catch (QueryException $exception) {
+            $userMessage = "Impossible d'accéder à la base de données.";
+            throw new UserException($userMessage, $exception->getMessage(), $exception->getCode());
+        }
+    }
+
     public function saveSejour(Sejour $sejour)
     {
         try {
